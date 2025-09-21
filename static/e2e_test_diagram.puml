@@ -1,0 +1,45 @@
+@startuml
+actor User
+actor Manager
+participant "Frontend Portal" as Portal
+participant "SAP Backend" as SAP
+participant "Database" as DB
+
+User -> Portal: Login to portal
+User -> Portal: Fill required details
+User -> Portal: Click Submit
+Portal -> SAP: Submit request
+SAP -> DB: Save user data
+DB -> SAP: Confirm data saved
+SAP -> SAP: Receive request
+SAP -> Portal: Generate Confirmation message
+
+User -> Portal: Try submitting form without required data
+Portal -> User: Show error for missing fields
+
+User -> Portal: Submit request
+User -> Portal: Resubmit same request
+Portal -> SAP: Check for duplicate
+SAP -> Portal: Prevent duplicate or assign unique IDs
+
+SAP -> SAP: Check for order creation
+SAP -> User: Order created with correct details
+
+Manager -> SAP: Logs in to approve request
+Manager -> SAP: Approves request
+SAP -> Portal: Update status to "Approved"
+
+User -> Portal: Submit request during SAP downtime
+Portal -> User: Display error message
+
+SAP -> SAP: Update status to "Fulfilled"
+SAP -> Portal: Sync updated status
+
+User -> Portal: Submit request
+Portal -> SAP: Process in SAP
+SAP -> Portal: Complete fulfillment
+Portal -> User: Notify of completion
+
+SAP -> SAP: Generate report
+SAP -> Portal: Compare with frontend logs
+@enduml
